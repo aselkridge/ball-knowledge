@@ -290,6 +290,13 @@ ADV = r'(?:also|still|never|already|then|only|just|first|now|even|rarely|often|a
 
 
 def you_voice(s):
+    # Commands quoted in backticks keep their words: a grep for "| Aaron |"
+    # must still say Aaron, because that is what the tracker's column holds.
+    parts = re.split(r'(`[^`]*`)', s)
+    return ''.join(p if p.startswith('`') else _you_voice(p) for p in parts)
+
+
+def _you_voice(s):
     s = re.sub(r"\bAaron(,? (?:same day|0[89]-[0-9]{2}|1[01]-[0-9]{2}|2026-[0-9-]+))?: ([\"“'])", lambda m: 'your words' + (m.group(1) or '') + ': ' + m.group(2), s)
     s = re.sub(r"\"Aaron blocked\"", '"blocked on you"', s)
     s = re.sub(r"\bAaron's\b", 'your', s)
