@@ -3954,6 +3954,25 @@ the day was his playthrough of it.
 
 ## 7 · Changelog
 
+- **2026-12-17 · HE IS BACK: THE SOFT TEST (row 256).** His words, after two
+  months: *"it has been a long time... I've kind of lost motivation and felt
+  like, who cares about this thing anymore? But I don't want to feel that
+  way... let's get this thing closed out... let's get it out to some friends
+  and see if people enjoy it."* Filed the same turn as row 256 beside the
+  cut: two paths, send what exists this week (merge, the three live-road
+  fixes go live, the mock-up stays behind its flag, a few friends get the
+  link and the install guide) or the fourteen-day cut first, then the
+  friends. Verified for the day: the branch is a fast-forward of main (38
+  commits, 5 files under docs/play), the relay answers with the gate on, the
+  live site answers, the gate fleet re-run on the branch (result in this
+  entry's next line). His 08-06 gates for the launch to the twenty stand as
+  ruled; the soft test is a smaller thing unless he says otherwise. The
+  reminder of why he built it came from the record, not from me: the north
+  star in DESIGN, his own "if I cannot get adoption from these 20 then what
+  am I even doing", the one tester who "wasn't even paying attention to
+  that, I was just answering the questions", and 188 changelog entries of
+  shipped work since 08-01.
+
 - **2026-12-12 · THE FOURTEEN-DAY CUT (row 255), READ BY FIVE SKEPTICS AND
   REPUBLISHED.** November 1 passed on 11-01 with no ruling, no cut and no
   launch; nothing has shipped since 10-18. The scope board the 10-18 entry

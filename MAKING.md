@@ -4115,3 +4115,25 @@ lens caught the page asking him to rule, for row 238, two questions he had
 ruled on 09-07, and the tracker's own title for the row still said "after
 the jump ball" against his 09-06 correction; both read level with the
 record the same turn. Lesson filed as 1.3aj.
+
+## 17 December · he is back
+
+"Man, it has been a long time, and I've been working on quite a few other
+projects, and life has just thrown me for many loops. I've not gotten back
+to this, but I need to. I've kind of lost motivation and felt like, who
+cares about this thing anymore? But I don't want to feel that way. That's
+how I can get about a lot of projects and then never close them out. So
+let's get back to it. Let's get this thing closed out. Remind me of why
+this is a great idea and why this is a great app, and then let's get it
+out to some friends and see if people enjoy it."
+
+Two months of silence, then that. The temptation is to cheerlead. The
+record is better than cheerleading, so the answer came from it: the north
+star he wrote in July, his own 08-01 line about the twenty, the one tester
+who never saw the board because the quiz was the whole game to him, and
+the 188 entries of shipped work since August. And the practical half: the
+branch is a clean fast-forward, the relay is up, the live site answers, so
+a few friends can have the link the day he merges. Filed as row 256 beside
+the cut, with the two paths, because "get it out to some friends" is a
+different thing from the launch to the twenty he gated on 08-06, and only
+he can say whether it is the same thing now.
