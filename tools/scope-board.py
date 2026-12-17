@@ -252,6 +252,7 @@ pace_words = E(T['what_a_day_buys']) if T else ''
 silence = E(T['silence']) if T and T.get('silence') else ''
 
 page = f'''<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Fourteen-Day Cut</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Space+Mono:wght@400;700&display=swap">
 <style>
