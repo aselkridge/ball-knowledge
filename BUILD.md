@@ -3971,7 +3971,11 @@ the day was his playthrough of it.
   star in DESIGN, his own "if I cannot get adoption from these 20 then what
   am I even doing", the one tester who "wasn't even paying attention to
   that, I was just answering the questions", and 188 changelog entries of
-  shipped work since 08-01.
+  shipped work since 08-01. **RULED the same day, one letter: "b", the
+  fourteen-day cut first, then the friends.** Row 256 carries it; row 255's
+  scope, bank rule and restart day are still his, and day 1 of every scope
+  is his verdict on the mock-up. Row 233, the skip-tips loop, starts now as
+  the first row that needs no ruling.
 
 - **2026-12-12 · THE FOURTEEN-DAY CUT (row 255), READ BY FIVE SKEPTICS AND
   REPUBLISHED.** November 1 passed on 11-01 with no ruling, no cut and no
