@@ -251,7 +251,8 @@ if S:
 pace_words = E(T['what_a_day_buys']) if T else ''
 silence = E(T['silence']) if T and T.get('silence') else ''
 
-page = f'''<title>The Fourteen-Day Cut</title>
+page = f'''<meta charset="utf-8">
+<title>The Fourteen-Day Cut</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Space+Mono:wght@400;700&display=swap">
 <style>
 :root{{--bg:#0d0906;--panel:#160f09;--line:rgba(255,176,58,.18);--ink:#efe6d5;--faint:#b7a687;--dim:#8a7a5e;--accent:#ffb03a;--blue:#7fb2cc;--ok:#7ff08a;--over:#ff8a6a;--mono:'Space Mono',ui-monospace,monospace}}
