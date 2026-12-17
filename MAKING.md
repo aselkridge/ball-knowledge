@@ -4082,3 +4082,36 @@ tracker, V0's launch bar and the status board were corrected before
 anything else: November 1 passed; the board's count is days past the date,
 computed every build; the cut and the new date are his. Lesson filed as
 1.3ai.
+
+## 12 December · the skeptics, five weeks late
+
+The re-run landed on 11-05 at 01:35 and was committed before it was read.
+The page was built, my pick written against the new numbers (scope 1 as
+the judges amended it, no link on day 14), and the board put up as a first
+version so the other boards could be wired to its address while the
+skeptics read. Then the skeptics died with their container twice more:
+once with all five lenses and sixty refuters in flight, and once on 12-11,
+when the next wake found a fresh container, an empty session directory and
+the script gone with it. What survived each time was the repo. The
+skeptics were rewritten as one tool in tools/, one lens per run, so a
+restart loses one lens and not five, and each result went into design/ the
+moment it landed.
+
+What they found was worth the wait. The numbers lens re-ran about 130
+commands and 17 did not hold: two judges had counted commit days on the
+shallow clone and called the result measured; a judge's gate sum had
+dropped the quarantine the scopes apply; the sentence that sold the pace
+said "20 to 40 commits on a working day" when the median was 9. The words
+lens found the structural one: the pass that turns the readers' "Aaron"
+into "you" had walked straight through quotation marks, so V0's record "He
+was shown the scope cost and kept all five. That is his call" read on the
+page as "You were shown ... That is your call", CLAUDE.md read "you merge"
+where it says "Aaron merges", and his own 09-07 words "when the coach does
+his first run" came out as "your first run", which changes who runs. Every
+one of those was a misattribution wearing quotation marks. The pass now
+runs on the data before escaping and stops at every quotation mark, and
+the check that proves it counts the verbatim phrases on the page. The rows
+lens caught the page asking him to rule, for row 238, two questions he had
+ruled on 09-07, and the tracker's own title for the row still said "after
+the jump ball" against his 09-06 correction; both read level with the
+record the same turn. Lesson filed as 1.3aj.

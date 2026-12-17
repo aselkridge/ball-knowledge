@@ -3954,6 +3954,36 @@ the day was his playthrough of it.
 
 ## 7 · Changelog
 
+- **2026-12-12 · THE FOURTEEN-DAY CUT (row 255), READ BY FIVE SKEPTICS AND
+  REPUBLISHED.** November 1 passed on 11-01 with no ruling, no cut and no
+  launch; nothing has shipped since 10-18. The scope board the 10-18 entry
+  promised for the morning was built that night and lost to a container
+  replacement before it was published (lesson 1.3ai). Rebuilt 11-05 from a
+  fresh measurement framed as fourteen days from a restart he has not named:
+  the project's pace (2.2 rows closed per ship day, quiet days 7 of 40 with
+  the shallow clone un-blinded through the GitHub API, ruling to built a
+  median 0 days), every open row on list 1 sized (84 rows, 110.25 build
+  days), the bank gate projected (reads reach 578 at most; 1,000 needs daily
+  writing at a rate never measured), the mechanics of the day, three scopes
+  composed and judged twice each (six verdicts, none fits: 22.75, 18.5 and
+  15.25 build days against 9.9 working), and my pick after the options:
+  scope 1 as the judges amended it (239, 253, 233, 240, 242, 234: 9.25 days),
+  no link on day 14, the bank rule kept and measured first, the restart
+  ruled rather than the launch. Result committed the moment it landed
+  (design/scope-cut-2026-11-05/). Five skeptic lenses read the page against
+  the repo on 12-11 and 12-12, one run per lens after three runs died with
+  their containers: 40 survivors and the unrefuted leftovers applied by
+  exact replacement (tools/scope-fixes.py). The structural catch: the voice
+  pass had rewritten text inside quotation marks, so V0's "He was shown the
+  scope cost" read "You were shown" and CLAUDE.md's "Aaron merges" read "you
+  merge"; quoted spans keep their words now (lesson 1.3aj). Row 238 read
+  level with the record the same turn: its title carried "after the jump
+  ball" against his 09-06 correction, and its two "open" questions were
+  ruled 09-07 (defense first, seen). Board:
+  <https://claude.ai/artifact/8mW3m1qw5CKx2hjSaTdpNZ>; the status board
+  counts the days past the date every build; PLACES has the entry. Three
+  rulings wait on it: the scope, the bank rule, the date.
+
 - **2026-10-18 · THE DEADLINE: NOVEMBER 1 (row 255).** His words, back after
   five weeks: *"I am setting a Nov 1st Deadline for launch... nothing tonight
   I'm going to sleep but tomorrow we are back to work."* Filed the same turn:

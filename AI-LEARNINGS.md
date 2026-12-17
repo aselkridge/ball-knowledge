@@ -4100,3 +4100,28 @@ stopped them.
   moved by weeks, and a board built for a date that has passed is a
   different page: the tracker, the launch bar and the status board are
   corrected first, then the work resumes.
+
+### 1.3aj A voice pass never crosses a quotation mark
+
+The scope board's readers wrote about Aaron in the third person and the
+page speaks to him, so a pass turned "Aaron" into "you" and "his" into
+"your" across the whole page. It walked through every quotation mark on
+the way: V0's record of his ruling became "You were shown the scope cost
+... That is your call", CLAUDE.md's "Aaron merges" became "you merge", and
+his own words "when the coach does his first run" became "your first run",
+which changes who runs. A reader who followed any citation found different
+words at the line. Five skeptic lenses found it; the page had carried it
+for five weeks.
+
+- Quoted text is a record. A transformation of voice, tense or wording
+  runs on the prose around the quotation marks and stops at them, in
+  every quoting style the page uses (straight, curly, single, backtick).
+- Transform the data, not the rendered page: once text is HTML-escaped,
+  the quotation marks are entities and the guard cannot see them.
+- The proof is a count, not a read: after the pass, the verbatim phrases
+  the page cites ("He was shown the scope cost", "Aaron merges.") are
+  counted present, and the third-person words outside quotation marks are
+  counted at zero.
+- A skeptic that holds the page and the source side by side catches this
+  in one run; a reader of the page alone never does, because the sentence
+  reads naturally either way.
