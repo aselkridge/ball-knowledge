@@ -3954,6 +3954,26 @@ the day was his playthrough of it.
 
 ## 7 · Changelog
 
+- **2026-12-17 · THE SKIP-TIPS LOOP (row 233), BUILT ON THE BRANCH.** His
+  words 09-05: *"I kept getting skip tips, kept popping up out of nowhere...
+  I would hit it again. It would pop again."* Reproduced first, as the row
+  asked: the confirm (#skipveil) is raised by one thing only, a tap on a
+  tip's Coach off, so for it to come back a tip had to come back, which
+  means Skip tips turned the coach off and the off did not hold. The switch
+  was one localStorage key read fresh on every tip; a phone whose storage
+  refuses the write (private browsing, a full quota, cookies blocked so
+  every touch of storage throws) swallowed it in the catch and the next tip
+  came with its own Coach off. The seen-keys got an in-memory half for this
+  exact failure on 08-10 (memSeen, V0 D25); the switch had none. Fixed: the
+  session remembers the switch whatever the storage does (memCoach), and one
+  tap on Coach off is one ask (the card's listener and the document's
+  capture-phase backup both fired it, two click sounds). Gate
+  tools/coach-skip-check.mjs, 11 checks with real taps on a phone-sized touch
+  context and a storage-dead variant that throws on every localStorage
+  touch: red on the old code (checks 6 and 10), green on the fix; the
+  neighbouring gates skip-confirm-check and coach-first-check stay green.
+  Row 233 leaves the list. On the branch, not live.
+
 - **2026-12-17 · HE IS BACK: THE SOFT TEST (row 256).** His words, after two
   months: *"it has been a long time... I've kind of lost motivation and felt
   like, who cares about this thing anymore? But I don't want to feel that

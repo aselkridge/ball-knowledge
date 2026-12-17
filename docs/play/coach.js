@@ -17,8 +17,22 @@ function K(){return window.BK&&BK.coach}
 function S(){var k=K();return k?k.state():null}
 
 /* ---------- persistence ---------- */
-function coachOn(){try{return localStorage.getItem('bk_coach')!=='0'}catch(e){return true}}
-function coachSet(v){try{localStorage.setItem('bk_coach',v?'1':'0')}catch(e){} paintCoachSwitch();}
+/* THE SWITCH HAS AN IN-SESSION HALF (row 233, 12-17). Aaron, 09-05, on his
+   phone: "I kept getting skip tips, kept popping up out of nowhere... I would
+   hit it again. It would pop again." The confirm is only ever raised by a
+   tip's Coach off, so for it to come back a tip had to come back: Skip tips
+   wrote bk_coach=0 and the write did not hold. On a phone whose storage
+   refuses the write (private browsing, a full quota, cookies blocked so every
+   localStorage touch throws) the catch below swallowed it and the next tip
+   arrived with its own Coach off. The seen-keys got memSeen for exactly this
+   on 08-10 (V0 D25); the switch itself had no memory. Now the session
+   remembers what the player said, whatever the storage does. */
+var memCoach=null;
+function coachOn(){
+  if(memCoach!==null)return memCoach;
+  try{return localStorage.getItem('bk_coach')!=='0'}catch(e){return true}
+}
+function coachSet(v){memCoach=!!v;try{localStorage.setItem('bk_coach',v?'1':'0')}catch(e){} paintCoachSwitch();}
 
 /* THE EXIT HAS TO SAY WHERE THE HELP WENT (Aaron, 2026-08-11).
    "If a person skips, make a pop-up appear that says 'Skip remaining tips?'
@@ -46,6 +60,9 @@ function askSkip(onYes){
   if(!v){                     /* no markup, no confirm: never trap the player */
     coachSet(false);tipHide();return;
   }
+  /* one tap is one ask: the card's own listener and the document's
+     capture-phase backup both reach here for the same tap (row 233) */
+  if(v.classList.contains('on'))return;
   skipAsk=onYes||null;
   v.classList.add('on');
   if(window.BKAudio)BKAudio.sfx('click');
