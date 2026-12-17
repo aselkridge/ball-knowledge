@@ -298,7 +298,7 @@ the bank rule options with projections, the mechanics of the day, and my
 pick after the options. Three rulings on it: the scope, the bank rule, the
 date; a copy-out line at the bottom. Built by `python3 tools/scope-board.py`
 from design/scope-cut-2026-11-05/result.json (the workflow's return value,
-committed the moment it landed); camera tools/scope-board-check.mjs. Read
+committed the moment it landed); camera tools/scope-board-shot.mjs. Read
 against the repo by five skeptic lenses on 12-11 and 12-12
 (tools/scope-board-skeptics.js, one run per lens; the survivors sit in the
 same directory and tools/scope-fixes.py applied them); republished 12-12.

@@ -20,6 +20,6 @@ ruling, no cut and no launch.
   the low ones the cap left unrefuted; `tools/scope-fixes.py` applied them
   to result.json by exact replacement (12-11 the numbers lens, 12-12 the
   other four).
-- `shots/`: the page photographed by `node tools/scope-board-check.mjs`.
+- `shots/`: the page photographed by `node tools/scope-board-shot.mjs`.
 
 The published board is linked from PLACES.md and from the status board.

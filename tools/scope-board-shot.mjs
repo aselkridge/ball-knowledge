@@ -1,5 +1,5 @@
 // Photograph the scope board (tools/scope-board.py) at phone and desktop widths and
-// report overflow, card counts and the pick line. usage: node tools/scope-board-check.mjs <page.html> <outdir>
+// report overflow, card counts and the pick line. usage: node tools/scope-board-shot.mjs <page.html> <outdir>
 import { chromium } from 'playwright';
 const [,, file, outdir] = process.argv;
 const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
