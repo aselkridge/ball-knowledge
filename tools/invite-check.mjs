@@ -15,6 +15,19 @@ const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium',args:[
 
 async function boot(url,pass){
   const c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+  /* HERMETIC: the relay must never answer here. These checks test the page up
+     to the dial, and for four months they passed only because the container
+     could not reach Render. On 12-17 one could: the real relay answered,
+     rejected the harness's made-up pass (correctly, the bouncer works) and
+     the game cleared it, which read as "the pass is not stored". A socket
+     that never opens is the world this harness was written in, every time. */
+  await c.addInitScript(()=>{
+    function Dead(url){this.url=url;this.readyState=0;this.onopen=this.onmessage=this.onerror=this.onclose=null;}
+    Dead.prototype.send=function(){};Dead.prototype.close=function(){this.readyState=3;};
+    Dead.prototype.addEventListener=function(){};Dead.prototype.removeEventListener=function(){};
+    Dead.CONNECTING=0;Dead.OPEN=1;Dead.CLOSING=2;Dead.CLOSED=3;
+    window.WebSocket=Dead;
+  });
   const p=await c.newPage();
   const errs=[];p.on('pageerror',e=>errs.push(String(e)));
   await p.goto(BASE);

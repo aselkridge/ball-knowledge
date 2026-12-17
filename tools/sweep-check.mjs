@@ -104,6 +104,18 @@ async function newPage(view, mobile) {
     });
   }
   await ctx.addInitScript(() => { window.__bkNoCine = 1; });  /* the entrance has its own gate (cine-check) */
+  /* HERMETIC: the relay must never answer. The online screen probes the relay
+     on entry and hides the room cards behind the access gate when the relay
+     says the pass is wrong; in a container that can reach Render (12-17) the
+     real relay did exactly that and this sweep saw "0 room buttons". A socket
+     that never opens keeps the screen in the dialling state the sweep paints. */
+  await ctx.addInitScript(() => {
+    function Dead(url) { this.url = url; this.readyState = 0; this.onopen = this.onmessage = this.onerror = this.onclose = null; }
+    Dead.prototype.send = function () {}; Dead.prototype.close = function () { this.readyState = 3; };
+    Dead.prototype.addEventListener = function () {}; Dead.prototype.removeEventListener = function () {};
+    Dead.CONNECTING = 0; Dead.OPEN = 1; Dead.CLOSING = 2; Dead.CLOSED = 3;
+    window.WebSocket = Dead;
+  });
   const p = await ctx.newPage();
   p.__errs = [];
   p.on('pageerror', e => p.__errs.push(String(e)));

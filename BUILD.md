@@ -3984,8 +3984,14 @@ the day was his playthrough of it.
   link and the install guide) or the fourteen-day cut first, then the
   friends. Verified for the day: the branch is a fast-forward of main (38
   commits, 5 files under docs/play), the relay answers with the gate on, the
-  live site answers, the gate fleet re-run on the branch (result in this
-  entry's next line). His 08-06 gates for the launch to the twenty stand as
+  live site answers, the gate fleet re-run on the branch: 40 green, the
+  entrance gate green on its own (its lane, as on 09-30), and two red that
+  were the harnesses, not the game: invite-check and sweep-check had passed
+  for four months only because no container could reach Render; this one
+  could, the real relay rejected a made-up pass and the game cleared it,
+  exactly as built. Both now stub the socket so the relay never answers
+  (hermetic), green alone; the scope board's camera, which the fleet had
+  swept up as a gate, is renamed out of its glob. Lesson 1.3ak. His 08-06 gates for the launch to the twenty stand as
   ruled; the soft test is a smaller thing unless he says otherwise. The
   reminder of why he built it came from the record, not from me: the north
   star in DESIGN, his own "if I cannot get adoption from these 20 then what

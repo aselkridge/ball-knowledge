@@ -4125,3 +4125,23 @@ for five weeks.
 - A skeptic that holds the page and the source side by side catches this
   in one run; a reader of the page alone never does, because the sentence
   reads naturally either way.
+
+### 1.3ak A check that passes because the network is down is a check of the network
+
+Two gates on the online screen went red on 12-17 with the game unchanged
+since their last green run. The harnesses said in their own headers "the
+relay is not running in here, so this tests everything up to the dial";
+that was never arranged, it was the container's egress policy, and the
+first container that could reach the relay got a real answer: the bouncer
+rejected the harness's made-up pass and the game cleared it, as built. The
+gates had been testing the firewall for four months.
+
+- A harness that depends on something NOT answering has to make it not
+  answer: stub the socket, block the host, serve a fake. An assumption
+  about the environment is a flake with a long fuse.
+- When a gate goes red and the product has not changed, suspect the
+  harness and the machine before the game (the rule in game-visuals.md: a
+  red check names two suspects). The diff of docs/ since the last green
+  run is the first command.
+- Write the mechanism into the harness header: what is blocked and why,
+  so the next reader does not mistake the stub for a limitation.
