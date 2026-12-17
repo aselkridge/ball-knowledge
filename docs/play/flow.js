@@ -350,6 +350,7 @@ F.afterMake=function(z){
      into their plays at the other end, the ball in the point guard's hands. */
   var s=st(),team=1-s.offense;
   log('make',{pts:z.pts,by:s.offense});
+  say(s.offense,'good'+(z.pts===3?', for three.':'.'));
   if(K.newPossession(team))return;
   K.heatOffenseChange(team);
   s.offense=team;s.selected=null;s.staged=null;
@@ -392,7 +393,7 @@ function pick(team,kind,cb){
        what it picked: the defense's pick is meant to be seen (ruled 09-07) */
     var k=list[Math.floor(Math.random()*list.length)];
     K.stagebox('<div class="stitle">'+nm(team)+' · picking '+(kind==='off'?'an offense':'a defense')+'<span class="flthink"> …</span></div>',true);
-    setTimeout(function(){K.banner('<b>'+nm(team)+'</b> picks '+k+'.');log('pick',{team:team,shape:k});cb(k)},900+K.cpuRnd(K.cpuLvl().think));
+    setTimeout(function(){K.banner('<b>'+nm(team)+'</b> comes out in '+k+'.');log('pick',{team:team,shape:k});cb(k)},900+K.cpuRnd(K.cpuLvl().think));
     return;
   }
   /* A PICK HAS A CLOCK (row 249; Aaron 09-05 and 09-08: "you can sit and set
@@ -460,7 +461,7 @@ function freeMove(i,c,r){
   var s=st();
   T.freeUsed=true;s.selected=null;s.phase='off-select';
   log('free',{i:i,to:[c,r]});
-  say(side(),tag(i)+' moves without the ball.');
+  say(side(),tag(i)+' works off the ball.');
   K.recordPlay([{k:'hop',i:i,from:[P(i).c,P(i).r],to:[c,r]}]);
   slide(i,c,r,moveDur(side()),function(){s.phase='off-select';paint();cpuSoon()});
 }
@@ -476,7 +477,7 @@ function dribble(c,r){
     s.selected=null;
     K.setPending({type:'fl-cross',mover:i,tile:[c,r],def:dci,tier:pr.tier});
     log('cross',{tile:[c,r],def:dci,tier:pr.tier});
-    say(side(),tag(i)+' goes at '+tag(dci)+'.');
+    say(side(),tag(i)+' takes it right at '+tag(dci)+'.');
     K.showCard(pr.tier,pr.deep?'DEEP CROSSOVER':'CROSSOVER','Beat your defender',
       P(dci).pos==='C'?'A big man in the lane':'He is squared up',false);
     return;
@@ -484,7 +485,7 @@ function dribble(c,r){
   spend();
   s.selected=null;
   log('dribble',{to:[c,r]});
-  say(side(),tag(i)+' dribbles '+(rimDist(c,r,side())<rimDist(h.c,h.r,side())?'toward the rim.':'across.'));
+  say(side(),tag(i)+(rimDist(c,r,side())<rimDist(h.c,h.r,side())?' puts it on the floor, heading for the rim.':' dribbles across the top.'));
   K.recordPlay([{k:'hop',i:i,from:[h.c,h.r],to:[c,r]}]);
   slide(i,c,r,moveDur(side()),function(){afterBall('dribble')});
 }
@@ -513,7 +514,7 @@ function pass(to){
   var oneMore=T.phase==='onemore';
   if(!oneMore)spend();
   s.selected=null;
-  say(side(),tag(from)+' passes to '+tag(to)+'.');
+  say(side(),tag(from)+' finds '+tag(to)+'.');
   var f=K.tileCenter(P(from).c,P(from).r),tt=K.tileCenter(t.c,t.r);
   if(pr.free){
     log('pass',{to:to,free:true,onemore:oneMore});
@@ -540,13 +541,16 @@ function shoot(){
   s.selected=null;
   K.setPending({type:'fl-shoot',z:z,def:def,ctier:ctier});
   log('shoot',{zone:z.z,def:def,tier:eff,onemore:T.phase==='onemore'});
-  say(me,tag(i)+' shoots for '+z.pts+'.');
+  /* THE RADIO CALL (row 242, his pick 12-17 of three voices: "Radio call").
+     The announcer names the shot by where it leaves from, never by the
+     points; the card under it still shows what it is worth. */
+  say(me,tag(i)+(z.z==='layup'?' goes up inside.':z.z==='mid'?' pulls up from the mid-range.':' lets it fly from deep.'));
   K.showCard(eff,(def>=0?(tight?'SMOTHERED · ':'CONTESTED · '):'')+z.pts+' pts',z.pts+' points',
     def>=0?(tight?'Right in your chest':'Late closeout, a touch of daylight'):'',false);
 }
 function endTurnTap(){
-  if(T.phase==='off'){spend();log('endturn',{side:'off'});say(side(),tag(holder())+' holds the ball.');afterBall('end');}
-  else if(T.phase==='def'){log('endturn',{side:'def'});say(defTeam(),'stays put.');endDef();}
+  if(T.phase==='off'){spend();log('endturn',{side:'off'});say(side(),tag(holder())+' holds it up top.');afterBall('end');}
+  else if(T.phase==='def'){log('endturn',{side:'def'});say(defTeam(),'holds its ground.');endDef();}
 }
 function afterBall(kind){
   /* the ball action is done: the turn ends, the count is checked, the defense steps */
@@ -587,7 +591,7 @@ function step(i,c,r){
   var s=st();
   s.selected=null;
   log('step',{i:i,to:[c,r]});
-  say(defTeam(),tag(i)+' steps '+(dist({c:c,r:r},P(holder()))<=1?'up on the ball.':'over.'));
+  say(defTeam(),tag(i)+(dist({c:c,r:r},P(holder()))<=1?' steps up on the ball.':' slides over.'));
   K.recordPlay([{k:'hop',i:i,from:[P(i).c,P(i).r],to:[c,r]}]);
   slide(i,c,r,moveDur(defTeam()),endDef);
 }
@@ -620,7 +624,7 @@ function stealTap(){
   s.selected=null;
   K.setPending({type:'fl-steal',def:def});
   log('steal',{def:def});
-  say(defTeam(),tag(def)+' reaches for the ball.');
+  say(defTeam(),tag(def)+' digs for the ball.');
   K.showCard(st_,'RIP IT','Go in for the steal',P(def).pos==='C'?'Big hands, slow hands':'Quick hands eat',true);
 }
 
@@ -706,6 +710,7 @@ F.afterMiss=function(side_,at){
   var win=(a.d<=b.d)?{team:0,i:a.i,d:a.d}:{team:1,i:b.i,d:b.d};
   if(win.d>D.REB_R*1.4){win=(a.d<=b.d)?{team:0,i:a.i}:{team:1,i:b.i}}
   T.phase='dead';K.stagebox('',true);
+  say(side_,'off the iron.');
   if(win.team===side()){
     K.callout(nm(win.team).toUpperCase()+' BOARD!<small>two more turns</small>',ink(win.team));
     s.ball.holder=win.i;T.balls.shoot=2;T.crossed=true;T.balls.cross=0;T.keyTurns={};
@@ -840,7 +845,7 @@ function cpuAct(){
     }
     if(bt){dribble(bt[0],bt[1]);return}
     if(z){shoot();return}
-    spend();say(me,tag(i)+' holds the ball.');afterBall('end');
+    spend();say(me,tag(i)+' holds it up top.');afterBall('end');
     return;
   }
   if(T.phase==='def'){
@@ -862,7 +867,7 @@ function cpuAct(){
         if(score<bd2){bd2=score;bestI=j;bestT=[cc,rr]}
       }});
     if(bestI>=0&&bestT){step(bestI,bestT[0],bestT[1]);return}
-    say(d_,'stays put.');endDef();
+    say(d_,'holds its ground.');endDef();
   }
 }
 

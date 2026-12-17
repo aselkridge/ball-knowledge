@@ -3954,6 +3954,31 @@ the day was his playthrough of it.
 
 ## 7 · Changelog
 
+- **2026-12-17 · THE READOUT IS A RADIO CALL (row 242), BUILT INTO THE
+  MOCK-UP.** His words 09-05: *"I do like the readout at the top... I want
+  it to be more announcer style, feeling more like NBA Street, where it's
+  just like, oh, this happened and that happened, not like move to A1 and
+  B4."* The mock-up's readout already named the actors (row 250: only the
+  machine is narrated, with its jersey number and name), so what was left
+  was the voice. Three voices shown as one play each (play by play, NBA
+  Street, radio call); **RULED 12-17: C, the radio call.** Every announcer
+  line in flow.js rewritten in it, before and after: moves without the ball
+  / works off the ball · goes at X / takes it right at X · dribbles toward
+  the rim, across / puts it on the floor, heading for the rim, dribbles
+  across the top · passes to X / finds X · shoots for 2 / goes up inside,
+  pulls up from the mid-range, lets it fly from deep (by the zone the shot
+  leaves from, never the points; the card still shows the worth) · holds
+  the ball / holds it up top · stays put / holds its ground · steps up on
+  the ball, over / steps up on the ball, slides over · reaches for the ball
+  / digs for the ball · picks X / comes out in X; two calls the readout
+  never made: off the iron (the machine's miss) and good, for three (its
+  make). The instruction lines to the player (pick your offense, free move
+  used, too far, closed lane) stay plain under the copy law; the callout
+  stamps are a different device and unchanged. Gates flow-check 27 and
+  flow-cpu-check 10 green. Row 242 leaves the list; the grey note bar's
+  half of row 223 stays his. On the branch, behind the flag, for his
+  playthrough.
+
 - **2026-12-17 · THE SKIP-TIPS LOOP (row 233), BUILT ON THE BRANCH.** His
   words 09-05: *"I kept getting skip tips, kept popping up out of nowhere...
   I would hit it again. It would pop again."* Reproduced first, as the row
